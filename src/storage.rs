@@ -163,6 +163,9 @@ impl StorageManager {
             .arg(port.to_string())
             .arg("-x")
             .arg("vtoy")
+            .arg("--cache=writeback")
+            .arg("--aio=threads")
+            .arg("--discard=unmap")
             .arg("-f")
             .arg(fmt_arg);
         cmd.arg(path);
@@ -466,7 +469,7 @@ impl StorageManager {
 
                 // Submenu Handler: vtoyboot Hook
                 handlers.push(format!(
-                    ":{}\necho Booting {} via Ventoy NBD Hook (Port {}) ...\nkernel {} initrd=initramfs.img console=ttyS0 console=tty0 ip=dhcp nbdroot=${{next-server}} nbdport={} nbdmaxpart=16 root={} rw nosplash verbose\ninitrd {}\nboot || goto boot_failed\n",
+                    ":{}\necho Booting {} via Ventoy NBD Hook (Port {}) ...\nkernel {} initrd=initramfs.img console=ttyS0 console=tty0 ip=dhcp nbdroot=${{next-server}} nbdport={} nbdmaxpart=16 root={} rw nosplash verbose fsck.mode=skip\ninitrd {}\nboot || goto boot_failed\n",
                     vtoy_key, label, info.nbd_port, cfg.vtoy_kernel_url, info.nbd_port, info.root_dev, cfg.vtoy_initrd_url
                 ));
             } else if info.file.to_ascii_lowercase().ends_with(".iso") {
@@ -481,7 +484,7 @@ impl StorageManager {
                 vdisk_items.push(format!("item {} [{}] {}", item_key, info.format.to_uppercase(), label));
 
                 handlers.push(format!(
-                    ":{}\necho Booting {} via NBD (Port {}, Root {}) ...\nkernel {} initrd=initramfs.img console=ttyS0 console=tty0 ip=dhcp nbdroot=${{next-server}} nbdport={} nbdmaxpart=16 root={} rw nosplash verbose\ninitrd {}\nboot || goto boot_failed\n",
+                    ":{}\necho Booting {} via NBD (Port {}, Root {}) ...\nkernel {} initrd=initramfs.img console=ttyS0 console=tty0 ip=dhcp nbdroot=${{next-server}} nbdport={} nbdmaxpart=16 root={} rw nosplash verbose fsck.mode=skip\ninitrd {}\nboot || goto boot_failed\n",
                     item_key, label, info.nbd_port, info.root_dev, cfg.vtoy_kernel_url, info.nbd_port, info.root_dev, cfg.vtoy_initrd_url
                 ));
             }
