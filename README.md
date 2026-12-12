@@ -172,3 +172,10 @@ strip target/release/iventoy-ipxe
 ## 📜 開源許可 (License)
 
 本專案採用 **MIT License** 授權開源。
+
+---
+
+## Contributors & Acknowledgments
+
+- **[obhasashare2024-namo](https://github.com/obhasashare2024-namo)** — Project Lead & Maintainer
+- **Google Gemini & Anthropic Claude** — AI Engineering Collaborators (`Co-authored-by: Gemini`, `Co-authored-by: Claude`)
